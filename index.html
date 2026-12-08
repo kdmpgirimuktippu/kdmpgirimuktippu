@@ -152,7 +152,12 @@
 </svg>
                     </div>
                     <div>
-                        <h1 class="text-lg sm:text-xl font-bold tracking-tight">KDMP GIRIMUKTI</h1>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight">KDMP GIRIMUKTI</h1>
+                            <span id="cloudSyncBadge" onclick="syncFromCloud(true)" title="Klik untuk sinkronkan data HP & PC sekarang" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30 transition">
+                                ⏳ Menghubungkan Cloud...
+                            </span>
+                        </div>
                         <p class="text-xs text-[#F3E2CC]">Sistem Penjualan, Katalog Produk, Data Anggota &amp; Simpanan</p>
                         <p class="text-[11px] text-[#E6C9A5] font-medium mt-0.5">By Annida Nur Rahmayanthi, S.Stat. (Manajer KDMP Girimukti)</p>
                     </div>
@@ -174,11 +179,14 @@
                     <button type="button" onclick="switchTab('anggota')" id="tab-anggota" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-[#F3E2CC] hover:text-white">
                         👥 Anggota &amp; Simpanan
                     </button>
+                    <button type="button" onclick="syncFromCloud(true)" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-sky-600/90 hover:bg-sky-600 text-white" title="Ambil data terbaru dari Cloud (HP & PC)">
+                        🔄 Sinkron
+                    </button>
                     <button type="button" onclick="handleLogout()" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-rose-600/90 hover:bg-rose-600 text-white">
                         🚪 Keluar
                     </button>
                 </nav>
-                <div class="hidden sm:flex items-center gap-2 bg-[#FFF8EE] text-[#5C3A1E] border border-[#E3C8A8] px-3 py-1.5 rounded-2xl shadow-sm shrink-0">
+                <div class="hidden xl:flex items-center gap-2 bg-[#FFF8EE] text-[#5C3A1E] border border-[#E3C8A8] px-3 py-1.5 rounded-2xl shadow-sm shrink-0">
   <svg viewBox="0 0 120 120" class="w-12 h-12 shrink-0 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Karakter Capybara Imut">
   <!-- Ears -->
   <ellipse cx="34" cy="36" rx="10" ry="7" transform="rotate(-18 34 36)" fill="#8B5A2B" stroke="#4A2E14" stroke-width="2.5"/>
@@ -210,7 +218,7 @@
 </svg>
   <div class="leading-tight">
     <p class="text-[11px] font-extrabold text-[#5C3A1E]">Capybara Kasir</p>
-    <p class="text-[10px] text-[#8C6239]">Tenang &amp; rapi tiap hari</p>
+    <p class="text-[10px] text-[#8C6239]">Sinkron HP &amp; PC</p>
   </div>
 </div>
             </div>
@@ -504,7 +512,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="text-lg font-bold text-slate-800">Katalog Daftar Produk Dijual</h2>
-                        <p class="text-sm text-slate-500">Tambah produk baru, ubah nama produk, atau perbarui harga satuan kapan saja. Perubahan langsung terhubung ke form Input Transaksi.</p>
+                        <p class="text-sm text-slate-500">Tambah produk baru, ubah nama produk, atau perbarui harga satuan kapan saja. Perubahan langsung tersinkron ke HP &amp; PC.</p>
                     </div>
                 </div>
 
@@ -535,7 +543,7 @@
                     <div class="relative w-full sm:w-80">
                         <input type="text" id="searchProductInput" oninput="renderProductsTable()" placeholder="🔍 Cari nama produk atau kategori..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">
                     </div>
-                    <span class="text-xs font-medium text-slate-500">💡 Klik langsung pada kolom Nama, Kategori, atau Harga lalu tekan Enter/klik luar untuk menyimpan.</span>
+                    <span class="text-xs font-medium text-slate-500">💡 Klik langsung pada kolom Nama, Kategori, atau Harga lalu tekan Enter/klik luar untuk menyimpan ke Cloud.</span>
                 </div>
 
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
@@ -607,7 +615,7 @@
                         </div>
                         <div class="lg:col-span-1">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">RT *</label>
-                            <input type="text" id="newAnggotaRt" required placeholder="001" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#A47148]">
+                            <input type="text" id="newAnggotaRt" required placeholder="001" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#A47148]">
                         </div>
                         <div class="lg:col-span-2">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor HP / WA *</label>
@@ -683,7 +691,7 @@
                         <tbody id="anggotaTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm bg-white"></tbody>
                     </table>
                 </div>
-                <p class="text-xs text-slate-500">💡 <strong>Tips Penggunaan Cepat:</strong> Anda bisa mengubah Nama, NIK, RT, atau Nomor HP langsung di dalam tabel, serta mencentang Simpanan Pokok (Rp 100.000) dan Simpanan Wajib bulanan (Rp 10.000/bulan) dengan satu klik. Semua perubahan tersimpan otomatis.</p>
+                <p class="text-xs text-slate-500">💡 <strong>Tips Penggunaan Cepat:</strong> Anda bisa mengubah Nama, NIK, RT, atau Nomor HP langsung di dalam tabel, serta mencentang Simpanan Pokok (Rp 100.000) dan Simpanan Wajib bulanan (Rp 10.000/bulan) dengan satu klik. Semua perubahan tersimpan otomatis ke Cloud sehingga selalu sama di HP dan PC.</p>
             </div>
         </section>
 
@@ -695,7 +703,7 @@
                 <p>© 2026 KDMP Girimukti — Sistem Pencatatan Penjualan, Katalog Produk, Data Anggota &amp; Simpanan</p>
                 <p class="text-[11px] text-slate-400 font-medium mt-0.5">By Annida Nur Rahmayanthi, S.Stat. (Manajer KDMP Girimukti)</p>
             </div>
-            <p>Penyimpanan Otomatis Lokal (Browser Storage) • Siap Ekspor CSV &amp; Cetak Struk</p>
+            <p>Sinkronisasi Otomatis Cloud (HP &amp; PC) • Siap Ekspor CSV &amp; Cetak Struk</p>
         </div>
     </footer>
 
@@ -795,6 +803,12 @@
         if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {
             Chart.register(ChartDataLabels);
         }
+
+        // KONFIGURASI SUPABASE CLOUD SYNC (HP & PC)
+        const SUPABASE_REST_URL = 'https://efnipnerjowujdxterws.supabase.co/rest/v1';
+        const SUPABASE_API_KEY = 'sb_publishable_nKZGv8qD803WAK5pJodnvQ__dQJl_uI';
+        const SUPABASE_TABLE = 'koperasi_sync';
+        const SYNC_ROW_ID = 'main';
 
         const STORAGE_KEY_SALES = 'kdmp_girimukti_sales_v1';
         const STORAGE_KEY_PRODUCTS = 'kdmp_girimukti_products_v1';
@@ -940,10 +954,171 @@
         let chartInstance = null;
         let currentChartMode = 'produk';
         let pendingConfirmAction = null;
+        let isCloudSyncing = false;
+        let lastCloudHash = '';
 
         function formatRupiah(amount) {
             const num = Number(amount) || 0;
             return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function setSyncBadge(state, text) {
+            const badge = document.getElementById('cloudSyncBadge');
+            if (!badge) return;
+            const styles = {
+                syncing: 'bg-amber-500/20 text-amber-200 border-amber-400/40',
+                synced: 'bg-emerald-500/25 text-emerald-200 border-emerald-400/50',
+                error: 'bg-rose-500/25 text-rose-200 border-rose-400/50'
+            };
+            badge.className = 'cursor-pointer inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition ' + (styles[state] || styles.syncing);
+            badge.textContent = text;
+        }
+
+        function saveToLocalCache() {
+            try {
+                localStorage.setItem(STORAGE_KEY_SALES, JSON.stringify(transactions));
+                localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+                localStorage.setItem(STORAGE_KEY_MEMBERS, JSON.stringify(members));
+            } catch (e) {
+                console.warn('Gagal simpan cache lokal:', e);
+            }
+        }
+
+        function loadFromLocalCache() {
+            try {
+                const rawSales = localStorage.getItem(STORAGE_KEY_SALES);
+                transactions = rawSales ? JSON.parse(rawSales) : JSON.parse(JSON.stringify(INITIAL_SAMPLE_DATA));
+
+                const rawProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                products = rawProducts ? JSON.parse(rawProducts) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+
+                const rawMembers = localStorage.getItem(STORAGE_KEY_MEMBERS);
+                members = rawMembers ? JSON.parse(rawMembers) : JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+            } catch (err) {
+                console.error('Error loading local cache:', err);
+                transactions = JSON.parse(JSON.stringify(INITIAL_SAMPLE_DATA));
+                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+            }
+        }
+
+        function getSupabaseHeaders(extra = {}) {
+            return {
+                'apikey': SUPABASE_API_KEY,
+                'Authorization': 'Bearer ' + SUPABASE_API_KEY,
+                'Content-Type': 'application/json',
+                ...extra
+            };
+        }
+
+        async function pushAllToCloud(showErrorToast = true) {
+            setSyncBadge('syncing', '⏳ Menyimpan ke Cloud...');
+            try {
+                const payload = {
+                    id: SYNC_ROW_ID,
+                    transactions: transactions,
+                    products: products,
+                    members: members,
+                    updated_at: new Date().toISOString()
+                };
+
+                const response = await fetch(
+                    SUPABASE_REST_URL + '/' + SUPABASE_TABLE + '?on_conflict=id',
+                    {
+                        method: 'POST',
+                        headers: getSupabaseHeaders({
+                            'Prefer': 'resolution=merge-duplicates,return=representation'
+                        }),
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error('HTTP ' + response.status + ': ' + errText);
+                }
+
+                lastCloudHash = JSON.stringify({ transactions, products, members });
+                const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                setSyncBadge('synced', '☁️ Tersinkron (' + nowStr + ')');
+                return true;
+            } catch (err) {
+                console.error('Supabase push error:', err);
+                setSyncBadge('error', '⚠️ Gagal Sinkron Cloud');
+                if (showErrorToast) {
+                    showToast('Gagal menyimpan ke Cloud. Periksa koneksi internet atau tabel Supabase.', 'error');
+                }
+                return false;
+            }
+        }
+
+        async function syncFromCloud(manualTrigger = false) {
+            if (isCloudSyncing) return;
+            isCloudSyncing = true;
+            if (manualTrigger) setSyncBadge('syncing', '⏳ Mengambil data...');
+
+            try {
+                const response = await fetch(
+                    SUPABASE_REST_URL + '/' + SUPABASE_TABLE + '?id=eq.' + encodeURIComponent(SYNC_ROW_ID) + '&select=transactions,products,members,updated_at',
+                    {
+                        method: 'GET',
+                        headers: getSupabaseHeaders()
+                    }
+                );
+
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error('HTTP ' + response.status + ': ' + errText);
+                }
+
+                const rows = await response.json();
+                if (Array.isArray(rows) && rows.length > 0) {
+                    const row = rows[0];
+                    const cloudHasData =
+                        (Array.isArray(row.transactions) && row.transactions.length > 0) ||
+                        (Array.isArray(row.products) && row.products.length > 0) ||
+                        (Array.isArray(row.members) && row.members.length > 0);
+
+                    if (cloudHasData) {
+                        const incomingHash = JSON.stringify({
+                            transactions: Array.isArray(row.transactions) ? row.transactions : [],
+                            products: Array.isArray(row.products) ? row.products : [],
+                            members: Array.isArray(row.members) ? row.members : []
+                        });
+
+                        if (incomingHash !== lastCloudHash) {
+                            transactions = Array.isArray(row.transactions) ? row.transactions : [];
+                            products = Array.isArray(row.products) ? row.products : [];
+                            members = Array.isArray(row.members) ? row.members : [];
+                            lastCloudHash = incomingHash;
+                            saveToLocalCache();
+                            syncAnggotaDatalist();
+                            refreshTransactionDropdowns();
+                            regenerateNotaNumber();
+                            refreshAllViews();
+                        }
+                        const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                        setSyncBadge('synced', '☁️ Tersinkron (' + nowStr + ')');
+                        if (manualTrigger) showToast('Data berhasil disinkronkan antara HP & PC!', 'success');
+                    } else {
+                        // Jika baris main masih kosong di Supabase, unggah data awal
+                        await pushAllToCloud(manualTrigger);
+                        if (manualTrigger) showToast('Database Cloud diinisialisasi dengan data awal.', 'success');
+                    }
+                } else {
+                    // Jika baris main belum ada, buat baris main dengan data saat ini
+                    await pushAllToCloud(manualTrigger);
+                    if (manualTrigger) showToast('Database Cloud siap digunakan.', 'success');
+                }
+            } catch (err) {
+                console.error('Supabase fetch error:', err);
+                setSyncBadge('error', '⚠️ Offline / Cek Tabel');
+                if (manualTrigger) {
+                    showToast('Tidak dapat terhubung ke Cloud. Pastikan SQL tabel koperasi_sync sudah dijalankan.', 'error');
+                }
+            } finally {
+                isCloudSyncing = false;
+            }
         }
 
         const AUTH_USER = 'girimukti';
@@ -974,6 +1149,7 @@
                 if (errEl) errEl.classList.add('hidden');
                 document.getElementById('loginModal').classList.add('hidden');
                 if (document.getElementById('loginForm')) document.getElementById('loginForm').reset();
+                syncFromCloud(false);
                 showToast('Login berhasil. Selamat datang di KDMP Girimukti!', 'success');
             } else {
                 if (errEl) errEl.classList.remove('hidden');
@@ -986,50 +1162,50 @@
             showToast('Anda telah keluar dari sesi login.', 'info');
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             checkLoginState();
-            loadAllData();
+            loadFromLocalCache();
             setDefaultFormDate();
             regenerateNotaNumber();
             syncAnggotaDatalist();
             initItemRows();
             refreshAllViews();
+
+            await syncFromCloud(false);
+
+            // Auto-sync saat pengguna membuka kembali tab/aplikasi di HP atau PC
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    syncFromCloud(false);
+                }
+            });
+            window.addEventListener('focus', () => {
+                syncFromCloud(false);
+            });
+            // Auto-refresh latar belakang setiap 20 detik agar HP & PC selalu sama
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    syncFromCloud(false);
+                }
+            }, 20000);
         });
 
-        function loadAllData() {
-            try {
-                const rawSales = localStorage.getItem(STORAGE_KEY_SALES);
-                transactions = rawSales ? JSON.parse(rawSales) : [...INITIAL_SAMPLE_DATA];
-                if (!rawSales) saveSales();
-
-                const rawProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-                products = rawProducts ? JSON.parse(rawProducts) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                if (!rawProducts) saveProducts();
-
-                const rawMembers = localStorage.getItem(STORAGE_KEY_MEMBERS);
-                members = rawMembers ? JSON.parse(rawMembers) : JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
-                if (!rawMembers) saveMembers();
-            } catch (err) {
-                console.error('Error loading storage:', err);
-                transactions = [...INITIAL_SAMPLE_DATA];
-                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
-            }
+        async function saveSales() {
+            saveToLocalCache();
+            await pushAllToCloud(true);
         }
 
-        function saveSales() {
-            localStorage.setItem(STORAGE_KEY_SALES, JSON.stringify(transactions));
-        }
-
-        function saveProducts() {
-            localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+        async function saveProducts() {
+            saveToLocalCache();
             refreshTransactionDropdowns();
+            await pushAllToCloud(true);
         }
 
-        function saveMembers() {
-            localStorage.setItem(STORAGE_KEY_MEMBERS, JSON.stringify(members));
+        async function saveMembers() {
+            saveToLocalCache();
             syncAnggotaDatalist();
             updateDashboard();
+            await pushAllToCloud(true);
         }
 
         function switchTab(tabName) {
@@ -1040,11 +1216,11 @@
                 if (!viewEl || !btnEl) return;
                 if (t === tabName) {
                     viewEl.classList.remove('hidden');
-                    btnEl.classList.add('bg-emerald-500', 'text-white', 'shadow');
+                    btnEl.classList.add('bg-[#C68B59]', 'text-[#FFFDF9]', 'shadow');
                     btnEl.classList.remove('text-[#F3E2CC]', 'hover:text-white');
                 } else {
                     viewEl.classList.add('hidden');
-                    btnEl.classList.remove('bg-emerald-500', 'text-white', 'shadow');
+                    btnEl.classList.remove('bg-[#C68B59]', 'text-[#FFFDF9]', 'shadow');
                     btnEl.classList.add('text-[#F3E2CC]', 'hover:text-white');
                 }
             });
@@ -1140,7 +1316,7 @@
                 recentBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada data transaksi.</td></tr>';
             } else {
                 recentBody.innerHTML = recentList.map(trx => (
-                    '<tr class="hover:bg-slate-50 transition cursor-pointer" onclick="openReceiptModal(\'' + trx.id + '\')">' +
+                    '<tr class="hover:bg-slate-50 transition cursor-pointer" onclick="openReceiptModal('' + trx.id + '')">' +
                         '<td class="py-3 px-3 font-mono font-bold text-[#6E451E]">' + trx.noNota + '</td>' +
                         '<td class="py-3 px-3 text-slate-600">' + trx.tanggal + '</td>' +
                         '<td class="py-3 px-3 font-medium text-slate-800">' + escapeHtml(trx.pembeli) + '</td>' +
@@ -1272,7 +1448,8 @@
                     if (num > maxSeq) maxSeq = num;
                 }
             });
-            document.getElementById('inputNoNota').value = 'KGM-' + year + '-' + String(maxSeq + 1).padStart(3, '0');
+            const el = document.getElementById('inputNoNota');
+            if (el) el.value = 'KGM-' + year + '-' + String(maxSeq + 1).padStart(3, '0');
         }
 
         function syncAnggotaDatalist() {
@@ -1319,7 +1496,7 @@
             tr.innerHTML =
                 '<td class="py-2.5 px-3 text-center font-semibold text-slate-500 row-index">' + rowCount + '</td>' +
                 '<td class="py-2.5 px-3 space-y-1.5">' +
-                    '<select onchange="onProductSelectChange(\'' + rowId + '\', this)" class="product-select w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">' +
+                    '<select onchange="onProductSelectChange('' + rowId + '', this)" class="product-select w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">' +
                         buildProductOptionsHtml() +
                     '</select>' +
                     '<input type="text" placeholder="Ketik nama produk kustom..." class="custom-name-input hidden w-full px-3 py-1.5 bg-amber-50/60 border border-amber-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">' +
@@ -1334,7 +1511,7 @@
                     formatRupiah(firstPrice) +
                 '</td>' +
                 '<td class="py-2.5 px-3 text-center">' +
-                    '<button type="button" onclick="removeItemRow(\'' + rowId + '\')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition" title="Hapus Baris">🗑️</button>' +
+                    '<button type="button" onclick="removeItemRow('' + rowId + '')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition" title="Hapus Baris">🗑️</button>' +
                 '</td>';
 
             tbody.appendChild(tr);
@@ -1405,7 +1582,7 @@
             initItemRows();
         }
 
-        function saveTransaction(event) {
+        async function saveTransaction(event) {
             event.preventDefault();
             const noNota = document.getElementById('inputNoNota').value.trim();
             const tanggal = document.getElementById('inputTanggal').value;
@@ -1462,11 +1639,11 @@
             };
 
             transactions.unshift(newTransaction);
-            saveSales();
             refreshAllViews();
             resetForm();
 
-            showToast('Transaksi ' + noNota + ' berhasil disimpan!', 'success');
+            await saveSales();
+            showToast('Transaksi ' + noNota + ' berhasil disimpan & disinkronkan!', 'success');
             openReceiptModal(newTransaction.id);
         }
 
@@ -1505,15 +1682,15 @@
                             '</td>' +
                             '<td class="py-3.5 px-4 text-right font-extrabold text-slate-900 whitespace-nowrap">' + formatRupiah(trx.total) + '</td>' +
                             '<td class="py-3.5 px-4 text-center whitespace-nowrap">' +
-                                '<button type="button" onclick="togglePaymentStatus(\'' + trx.id + '\')" class="cursor-pointer transition transform hover:scale-105">' +
+                                '<button type="button" onclick="togglePaymentStatus('' + trx.id + '')" class="cursor-pointer transition transform hover:scale-105">' +
                                     renderStatusBadge(trx.status) +
                                 '</button>' +
                             '</td>' +
                             '<td class="py-3.5 px-4 text-center whitespace-nowrap">' +
                                 '<div class="inline-flex items-center gap-1.5">' +
-                                    '<button type="button" onclick="openReceiptModal(\'' + trx.id + '\')" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold transition">🧾 Nota</button>' +
-                                    '<button type="button" onclick="togglePaymentStatus(\'' + trx.id + '\')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">🔄 Status</button>' +
-                                    '<button type="button" onclick="confirmDeleteTransaction(\'' + trx.id + '\', \'' + trx.noNota + '\')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold transition">🗑️</button>' +
+                                    '<button type="button" onclick="openReceiptModal('' + trx.id + '')" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold transition">🧾 Nota</button>' +
+                                    '<button type="button" onclick="togglePaymentStatus('' + trx.id + '')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">🔄 Status</button>' +
+                                    '<button type="button" onclick="confirmDeleteTransaction('' + trx.id + '', '' + trx.noNota + '')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold transition">🗑️</button>' +
                                 '</div>' +
                             '</td>' +
                         '</tr>'
@@ -1532,12 +1709,12 @@
             renderTransactionsTable();
         }
 
-        function togglePaymentStatus(id) {
+        async function togglePaymentStatus(id) {
             const idx = transactions.findIndex(t => t.id === id);
             if (idx === -1) return;
             transactions[idx].status = transactions[idx].status === 'Lunas' ? 'Belum Lunas' : 'Lunas';
-            saveSales();
             refreshAllViews();
+            await saveSales();
             showToast('Status nota ' + transactions[idx].noNota + ' diubah menjadi ' + transactions[idx].status + '.', 'success');
         }
 
@@ -1545,10 +1722,10 @@
             openConfirmModal(
                 'Hapus Transaksi Penjualan',
                 'Apakah Anda yakin ingin menghapus nota ' + noNota + '?',
-                () => {
+                async () => {
                     transactions = transactions.filter(t => t.id !== id);
-                    saveSales();
                     refreshAllViews();
+                    await saveSales();
                     showToast('Nota ' + noNota + ' berhasil dihapus.', 'info');
                 }
             );
@@ -1574,30 +1751,30 @@
                 '<tr class="hover:bg-slate-50 transition ' + (prod.active === false ? 'opacity-60 bg-slate-50' : '') + '">' +
                     '<td class="py-2.5 px-4 text-center font-semibold text-slate-500">' + (idx + 1) + '</td>' +
                     '<td class="py-2.5 px-4">' +
-                        '<input type="text" value="' + escapeHtml(prod.name) + '" onchange="updateProductField(\'' + prod.id + '\', \'name\', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 focus:border-emerald-500 rounded-lg font-semibold text-slate-800 focus:outline-none">' +
+                        '<input type="text" value="' + escapeHtml(prod.name) + '" onchange="updateProductField('' + prod.id + '', 'name', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 focus:border-emerald-500 rounded-lg font-semibold text-slate-800 focus:outline-none">' +
                     '</td>' +
                     '<td class="py-2.5 px-4">' +
-                        '<input type="text" value="' + escapeHtml(prod.category || '') + '" onchange="updateProductField(\'' + prod.id + '\', \'category\', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 focus:border-emerald-500 rounded-lg text-slate-600 focus:outline-none">' +
+                        '<input type="text" value="' + escapeHtml(prod.category || '') + '" onchange="updateProductField('' + prod.id + '', 'category', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 focus:border-emerald-500 rounded-lg text-slate-600 focus:outline-none">' +
                     '</td>' +
                     '<td class="py-2.5 px-4">' +
                         '<div class="relative flex items-center">' +
                             '<span class="text-xs font-bold text-slate-400 mr-1.5">Rp</span>' +
-                            '<input type="number" min="0" step="100" value="' + prod.price + '" onchange="updateProductField(\'' + prod.id + '\', \'price\', Number(this.value))" class="w-full px-2.5 py-1.5 bg-emerald-50/50 focus:bg-white border border-[#E6CEB3] focus:border-emerald-500 rounded-lg font-bold text-[#5C3A1E] text-right focus:outline-none">' +
+                            '<input type="number" min="0" step="100" value="' + prod.price + '" onchange="updateProductField('' + prod.id + '', 'price', Number(this.value))" class="w-full px-2.5 py-1.5 bg-emerald-50/50 focus:bg-white border border-[#E6CEB3] focus:border-emerald-500 rounded-lg font-bold text-[#5C3A1E] text-right focus:outline-none">' +
                         '</div>' +
                     '</td>' +
                     '<td class="py-2.5 px-4 text-center">' +
-                        '<button type="button" onclick="toggleProductActive(\'' + prod.id + '\')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition ' + (prod.active !== false ? 'bg-emerald-100 text-[#5C3A1E] border-[#E6CEB3]' : 'bg-slate-200 text-slate-600 border-slate-300') + '">' +
+                        '<button type="button" onclick="toggleProductActive('' + prod.id + '')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition ' + (prod.active !== false ? 'bg-emerald-100 text-[#5C3A1E] border-[#E6CEB3]' : 'bg-slate-200 text-slate-600 border-slate-300') + '">' +
                             (prod.active !== false ? '✅ Dijual' : '⏸️ Nonaktif') +
                         '</button>' +
                     '</td>' +
                     '<td class="py-2.5 px-4 text-center">' +
-                        '<button type="button" onclick="confirmDeleteProduct(\'' + prod.id + '\', \'' + escapeHtml(prod.name) + '\')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Hapus Produk">🗑️</button>' +
+                        '<button type="button" onclick="confirmDeleteProduct('' + prod.id + '', '' + escapeHtml(prod.name) + '')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Hapus Produk">🗑️</button>' +
                     '</td>' +
                 '</tr>'
             )).join('');
         }
 
-        function addNewProduct(event) {
+        async function addNewProduct(event) {
             event.preventDefault();
             const name = document.getElementById('newProductName').value.trim();
             const category = document.getElementById('newProductCategory').value.trim() || 'Umum';
@@ -1616,16 +1793,16 @@
                 active: true
             });
 
-            saveProducts();
             renderProductsTable();
-
             document.getElementById('newProductName').value = '';
             document.getElementById('newProductCategory').value = '';
             document.getElementById('newProductPrice').value = '';
-            showToast('Produk "' + name + '" berhasil ditambahkan ke katalog!', 'success');
+
+            await saveProducts();
+            showToast('Produk "' + name + '" ditambahkan & disinkronkan!', 'success');
         }
 
-        function updateProductField(id, field, value) {
+        async function updateProductField(id, field, value) {
             const idx = products.findIndex(p => p.id === id);
             if (idx === -1) return;
 
@@ -1641,16 +1818,16 @@
             }
 
             products[idx][field] = field === 'price' ? Number(value) : String(value).trim();
-            saveProducts();
-            showToast('Perubahan produk disimpan otomatis.', 'success');
+            await saveProducts();
+            showToast('Perubahan produk disimpan ke Cloud.', 'success');
         }
 
-        function toggleProductActive(id) {
+        async function toggleProductActive(id) {
             const idx = products.findIndex(p => p.id === id);
             if (idx === -1) return;
             products[idx].active = products[idx].active === false ? true : false;
-            saveProducts();
             renderProductsTable();
+            await saveProducts();
             showToast('Status produk "' + products[idx].name + '" diperbarui.', 'info');
         }
 
@@ -1658,10 +1835,10 @@
             openConfirmModal(
                 'Hapus Produk dari Katalog',
                 'Hapus "' + name + '" dari daftar produk dijual? Nota transaksi lama yang sudah tercatat tidak akan terhapus.',
-                () => {
+                async () => {
                     products = products.filter(p => p.id !== id);
-                    saveProducts();
                     renderProductsTable();
+                    await saveProducts();
                     showToast('Produk "' + name + '" dihapus dari katalog.', 'info');
                 }
             );
@@ -1735,7 +1912,7 @@
                 const monthsCellsHtml = monthChecks.map((isPaid, mIdx) => (
                     '<td class="py-2 px-1 text-center border-r border-slate-100 ' + (isPaid ? 'bg-blue-50/70' : '') + '">' +
                         '<label class="inline-flex flex-col items-center cursor-pointer select-none" title="' + MONTHS_LIST[mIdx] + ' ' + year + ': ' + (isPaid ? 'Lunas Rp 10.000' : 'Belum Bayar') + '">' +
-                            '<input type="checkbox" ' + (isPaid ? 'checked' : '') + ' onchange="toggleSimpananWajib(\'' + m.id + '\', \'' + year + '\', ' + mIdx + ')" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">' +
+                            '<input type="checkbox" ' + (isPaid ? 'checked' : '') + ' onchange="toggleSimpananWajib('' + m.id + '', '' + year + '', ' + mIdx + ')" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">' +
                         '</label>' +
                     '</td>'
                 )).join('');
@@ -1744,20 +1921,20 @@
                     '<tr class="hover:bg-slate-50 transition">' +
                         '<td class="py-2 px-2 text-center font-semibold text-slate-500 border-r border-slate-200">' + (idx + 1) + '</td>' +
                         '<td class="py-2 px-2 border-r border-slate-200">' +
-                            '<input type="text" value="' + escapeHtml(m.nama) + '" onchange="updateMemberField(\'' + m.id + '\', \'nama\', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-semibold text-slate-800 focus:outline-none">' +
+                            '<input type="text" value="' + escapeHtml(m.nama) + '" onchange="updateMemberField('' + m.id + '', 'nama', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-semibold text-slate-800 focus:outline-none">' +
                         '</td>' +
                         '<td class="py-2 px-2 border-r border-slate-200">' +
-                            '<input type="text" maxlength="16" value="' + escapeHtml(m.nik) + '" onchange="updateMemberField(\'' + m.id + '\', \'nik\', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-mono text-xs text-slate-700 focus:outline-none">' +
+                            '<input type="text" maxlength="16" value="' + escapeHtml(m.nik) + '" onchange="updateMemberField('' + m.id + '', 'nik', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-mono text-xs text-slate-700 focus:outline-none">' +
                         '</td>' +
                         '<td class="py-2 px-1.5 border-r border-slate-200">' +
-                            '<input type="text" value="' + escapeHtml(m.rt) + '" onchange="updateMemberField(\'' + m.id + '\', \'rt\', this.value)" class="w-full px-1.5 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded text-center font-semibold text-slate-700 focus:outline-none">' +
+                            '<input type="text" value="' + escapeHtml(m.rt) + '" onchange="updateMemberField('' + m.id + '', 'rt', this.value)" class="w-full px-1.5 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded text-center font-semibold text-slate-700 focus:outline-none">' +
                         '</td>' +
                         '<td class="py-2 px-2 border-r border-slate-300">' +
-                            '<input type="text" value="' + escapeHtml(m.hp) + '" onchange="updateMemberField(\'' + m.id + '\', \'hp\', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-mono text-xs text-slate-700 focus:outline-none">' +
+                            '<input type="text" value="' + escapeHtml(m.hp) + '" onchange="updateMemberField('' + m.id + '', 'hp', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-mono text-xs text-slate-700 focus:outline-none">' +
                         '</td>' +
                         '<td class="py-2 px-2 text-center border-r border-slate-300 ' + (m.simpananPokok ? 'bg-[#F7EBDC]' : 'bg-amber-50/30') + '">' +
                             '<label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded-lg border ' + (m.simpananPokok ? 'bg-[#EAD4B8] border-[#C69C6D] text-[#4A2E14]' : 'bg-white border-slate-300 text-slate-500') + '">' +
-                                '<input type="checkbox" ' + (m.simpananPokok ? 'checked' : '') + ' onchange="toggleSimpananPokok(\'' + m.id + '\')" class="w-4 h-4 rounded text-[#8B5A2B] focus:ring-[#A47148] cursor-pointer">' +
+                                '<input type="checkbox" ' + (m.simpananPokok ? 'checked' : '') + ' onchange="toggleSimpananPokok('' + m.id + '')" class="w-4 h-4 rounded text-[#8B5A2B] focus:ring-[#A47148] cursor-pointer">' +
                                 '<span class="text-[11px] font-bold">' + (m.simpananPokok ? 'Lunas 100rb' : 'Belum') + '</span>' +
                             '</label>' +
                         '</td>' +
@@ -1766,14 +1943,14 @@
                             formatRupiah(memberGrandTotal) +
                         '</td>' +
                         '<td class="py-2 px-2 text-center">' +
-                            '<button type="button" onclick="confirmDeleteMember(\'' + m.id + '\', \'' + escapeHtml(m.nama) + '\')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Hapus Anggota">🗑️</button>' +
+                            '<button type="button" onclick="confirmDeleteMember('' + m.id + '', '' + escapeHtml(m.nama) + '')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Hapus Anggota">🗑️</button>' +
                         '</td>' +
                     '</tr>'
                 );
             }).join('');
         }
 
-        function addNewAnggota(event) {
+        async function addNewAnggota(event) {
             event.preventDefault();
             const nama = document.getElementById('newAnggotaNama').value.trim();
             const nik = document.getElementById('newAnggotaNik').value.trim();
@@ -1798,17 +1975,17 @@
             };
 
             members.push(newMember);
-            saveMembers();
             renderAnggotaTable();
-
             document.getElementById('newAnggotaNama').value = '';
             document.getElementById('newAnggotaNik').value = '';
             document.getElementById('newAnggotaRt').value = '';
             document.getElementById('newAnggotaHp').value = '';
-            showToast('Anggota "' + nama + '" berhasil didaftarkan!', 'success');
+
+            await saveMembers();
+            showToast('Anggota "' + nama + '" berhasil didaftarkan & disinkronkan!', 'success');
         }
 
-        function updateMemberField(id, field, value) {
+        async function updateMemberField(id, field, value) {
             const idx = members.findIndex(m => m.id === id);
             if (idx === -1) return;
             if (!String(value).trim()) {
@@ -1817,28 +1994,28 @@
                 return;
             }
             members[idx][field] = String(value).trim();
-            saveMembers();
             if (field === 'rt') updateRtFilterOptions();
-            showToast('Data identitas anggota diperbarui.', 'success');
+            await saveMembers();
+            showToast('Data identitas anggota diperbarui ke Cloud.', 'success');
         }
 
-        function toggleSimpananPokok(id) {
+        async function toggleSimpananPokok(id) {
             const idx = members.findIndex(m => m.id === id);
             if (idx === -1) return;
             members[idx].simpananPokok = !members[idx].simpananPokok;
-            saveMembers();
             renderAnggotaTable();
+            await saveMembers();
             const statusTxt = members[idx].simpananPokok ? 'LUNAS (Rp 100.000)' : 'BELUM LUNAS';
             showToast('Simpanan Pokok ' + members[idx].nama + ': ' + statusTxt, 'success');
         }
 
-        function toggleSimpananWajib(id, year, monthIndex) {
+        async function toggleSimpananWajib(id, year, monthIndex) {
             const idx = members.findIndex(m => m.id === id);
             if (idx === -1) return;
             ensureMemberYearArray(members[idx], year);
             members[idx].simpananWajib[year][monthIndex] = !members[idx].simpananWajib[year][monthIndex];
-            saveMembers();
             renderAnggotaTable();
+            await saveMembers();
             const isPaid = members[idx].simpananWajib[year][monthIndex];
             showToast('Simpanan Wajib ' + MONTHS_LIST[monthIndex] + ' ' + year + ' (' + members[idx].nama + '): ' + (isPaid ? 'Lunas Rp 10.000' : 'Batal'), 'info');
         }
@@ -1847,10 +2024,10 @@
             openConfirmModal(
                 'Hapus Data Anggota',
                 'Apakah Anda yakin ingin menghapus data anggota "' + nama + '" beserta catatan simpanannya?',
-                () => {
+                async () => {
                     members = members.filter(m => m.id !== id);
-                    saveMembers();
                     renderAnggotaTable();
+                    await saveMembers();
                     showToast('Anggota "' + nama + '" berhasil dihapus.', 'info');
                 }
             );
@@ -1886,9 +2063,9 @@
                 const row = [
                     index + 1,
                     '"' + m.nama.replace(/"/g, '""') + '"',
-                    '"\'' + m.nik + '"',
+                    '"'' + m.nik + '"',
                     '"' + m.rt + '"',
-                    '"\'' + m.hp + '"',
+                    '"'' + m.hp + '"',
                     '"' + (m.simpananPokok ? 'Lunas' : 'Belum Lunas') + '"',
                     pokokNom,
                     ...arr.map(paid => paid ? '"Lunas (10.000)"' : '"-"'),
@@ -1898,7 +2075,8 @@
                 rows.push(row.join(','));
             });
 
-            const csvContent = '\uFEFF' + rows.join('\n');
+            const csvContent = '﻿' + rows.join('
+');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -1977,7 +2155,8 @@
                 });
             });
 
-            const csvContent = '\uFEFF' + rows.join('\n');
+            const csvContent = '﻿' + rows.join('
+');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
