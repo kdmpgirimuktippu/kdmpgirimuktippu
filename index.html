@@ -1312,9 +1312,9 @@
                 recentBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada data transaksi.</td></tr>';
             } else {
                 recentBody.innerHTML = recentList.map(trx => (
-                    '<tr class="hover:bg-slate-50 transition cursor-pointer" onclick="openReceiptModal('' + trx.id + '')">' +
-                        '<td class="py-3 px-3 font-mono font-bold text-[#6E451E]">' + trx.noNota + '</td>' +
-                        '<td class="py-3 px-3 text-slate-600">' + trx.tanggal + '</td>' +
+                    '<tr class="hover:bg-slate-50 transition cursor-pointer" onclick="openReceiptModal(\'' + String(trx.id).replace(/'/g, "\\'") + '\')">' +
+                        '<td class="py-3 px-3 font-mono font-bold text-[#6E451E]">' + escapeHtml(trx.noNota) + '</td>' +
+                        '<td class="py-3 px-3 text-slate-600">' + escapeHtml(trx.tanggal) + '</td>' +
                         '<td class="py-3 px-3 font-medium text-slate-800">' + escapeHtml(trx.pembeli) + '</td>' +
                         '<td class="py-3 px-3 text-right font-bold text-slate-900">' + formatRupiah(trx.total) + '</td>' +
                         '<td class="py-3 px-3 text-center">' + renderStatusBadge(trx.status) + '</td>' +
