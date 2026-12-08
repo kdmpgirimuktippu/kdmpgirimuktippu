@@ -359,11 +359,23 @@
                             <input type="date" id="inputTanggal" required class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">
                         </div>
 
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Nama Pembeli / Anggota *</label>
-                            <input type="text" id="inputPembeli" list="anggotaDatalist" placeholder="Pilih anggota atau ketik nama..." required class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">
-                            <datalist id="anggotaDatalist"></datalist>
-                        </div>
+                        <div class="relative">
+    <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Nama Pembeli / Anggota *</label>
+    <input
+        type="text"
+        id="inputPembeli"
+        autocomplete="off"
+        placeholder="Ketik 1-2 huruf nama anggota..."
+        oninput="renderAnggotaAutocomplete()"
+        onfocus="renderAnggotaAutocomplete()"
+        required
+        class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]"
+    >
+    <div
+        id="anggotaAutocompleteList"
+        class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-300 rounded-xl shadow-xl max-h-56 overflow-y-auto z-40 divide-y divide-slate-100"
+    ></div>
+</div>
 
                         <div>
                             <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Status Pembayaran *</label>
@@ -884,7 +896,7 @@
         }
 
         function renderCloudStatusBadge() {
-            const headerDiv = document.querySelector('header');
+            const headerDiv = document.querySelector('header .flex.flex-col.lg\:flex-row');
             if (!headerDiv) return;
             let badge = document.getElementById('cloudSyncStatusBadge');
             if (!badge) {
@@ -1291,13 +1303,66 @@
             document.getElementById('inputNoNota').value = 'KGM-' + year + '-' + String(maxSeq + 1).padStart(3, '0');
         }
 
-        function syncAnggotaDatalist() {
-            const datalist = document.getElementById('anggotaDatalist');
-            if (!datalist) return;
-            datalist.innerHTML = members.map(m =>
-                '<option value="' + escapeHtml(m.nama) + '">RT ' + escapeHtml(m.rt) + ' • HP: ' + escapeHtml(m.hp) + '</option>'
-            ).join('');
-        }
+       function syncAnggotaDatalist() {
+    renderAnggotaAutocomplete();
+}
+
+function renderAnggotaAutocomplete() {
+    const inputEl = document.getElementById('inputPembeli');
+    const listEl = document.getElementById('anggotaAutocompleteList');
+    if (!inputEl || !listEl) return;
+
+    const query = inputEl.value.trim().toLowerCase();
+    const sourceMembers = Array.isArray(members) ? members : [];
+
+    const matches = query
+        ? sourceMembers.filter(m =>
+            String(m.nama || '').toLowerCase().includes(query) ||
+            String(m.rt || '').toLowerCase().includes(query) ||
+            String(m.hp || '').toLowerCase().includes(query)
+        )
+        : sourceMembers;
+
+    if (matches.length === 0) {
+        listEl.innerHTML = '<div class="px-3.5 py-2.5 text-xs text-slate-400">Anggota tidak ditemukan — tetap bisa diketik manual.</div>';
+        listEl.classList.remove('hidden');
+        return;
+    }
+
+    listEl.innerHTML = matches.slice(0, 15).map(m => {
+        const namaAman = escapeHtml(m.nama || '');
+        const infoTambahan = [
+            m.rt ? 'RT ' + escapeHtml(m.rt) : '',
+            m.hp ? 'HP: ' + escapeHtml(m.hp) : ''
+        ].filter(Boolean).join(' • ');
+
+        return (
+            '<button type="button" onmousedown="event.preventDefault(); selectAnggotaAutocomplete(\'' + namaAman.replace(/'/g, "\\'") + '\')" ' +
+                'class="w-full text-left px-3.5 py-2.5 hover:bg-[#FAF0E4] focus:bg-[#FAF0E4] transition flex flex-col">' +
+                '<span class="text-sm font-semibold text-slate-800">' + namaAman + '</span>' +
+                (infoTambahan ? '<span class="text-[11px] text-slate-500">' + infoTambahan + '</span>' : '') +
+            '</button>'
+        );
+    }).join('');
+
+    listEl.classList.remove('hidden');
+}
+
+function selectAnggotaAutocomplete(nama) {
+    const inputEl = document.getElementById('inputPembeli');
+    const listEl = document.getElementById('anggotaAutocompleteList');
+    if (inputEl) inputEl.value = nama;
+    if (listEl) listEl.classList.add('hidden');
+}
+
+document.addEventListener('click', (e) => {
+    const inputEl = document.getElementById('inputPembeli');
+    const listEl = document.getElementById('anggotaAutocompleteList');
+    if (!inputEl || !listEl) return;
+    if (!inputEl.contains(e.target) && !listEl.contains(e.target)) {
+        listEl.classList.add('hidden');
+    }
+});
 
         function buildProductOptionsHtml(selectedVal) {
             const activeProducts = products.filter(p => p.active !== false);
