@@ -1312,7 +1312,7 @@
                 recentBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada data transaksi.</td></tr>';
             } else {
                 recentBody.innerHTML = recentList.map(trx => (
-                    '<tr class="hover:bg-slate-50 transition cursor-pointer" onclick="openReceiptModal(\'' + String(trx.id).replace(/'/g, "\\'") + '\')">' +
+                    '<tr class="hover:bg-slate-50 transition cursor-pointer" onclick="openReceiptModal(\\' + String(trx.id).replace(/'/g, "\\'") + '\')">' +
                         '<td class="py-3 px-3 font-mono font-bold text-[#6E451E]">' + escapeHtml(trx.noNota) + '</td>' +
                         '<td class="py-3 px-3 text-slate-600">' + escapeHtml(trx.tanggal) + '</td>' +
                         '<td class="py-3 px-3 font-medium text-slate-800">' + escapeHtml(trx.pembeli) + '</td>' +
@@ -1492,7 +1492,7 @@
             tr.innerHTML =
                 '<td class="py-2.5 px-3 text-center font-semibold text-slate-500 row-index">' + rowCount + '</td>' +
                 '<td class="py-2.5 px-3 space-y-1.5">' +
-                    '<select onchange="onProductSelectChange('' + rowId + '', this)" class="product-select w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">' +
+                    '<select onchange="onProductSelectChange(\' + rowId + \', this)" class="product-select w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">' +
                         buildProductOptionsHtml() +
                     '</select>' +
                     '<input type="text" placeholder="Ketik nama produk kustom..." class="custom-name-input hidden w-full px-3 py-1.5 bg-amber-50/60 border border-amber-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A47148]">' +
@@ -1507,7 +1507,7 @@
                     formatRupiah(firstPrice) +
                 '</td>' +
                 '<td class="py-2.5 px-3 text-center">' +
-                    '<button type="button" onclick="removeItemRow(\'' + String(rowId).replace(/'/g, "\\'") + ' + \')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition" title="Hapus Baris">🗑️</button>' +
+                    '<button type="button" onclick="removeItemRow(\' + rowId + \')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg transition" title="Hapus Baris">🗑️</button>' +
                 '</td>';
 
             tbody.appendChild(tr);
@@ -1678,15 +1678,15 @@
                             '</td>' +
                             '<td class="py-3.5 px-4 text-right font-extrabold text-slate-900 whitespace-nowrap">' + formatRupiah(trx.total) + '</td>' +
                             '<td class="py-3.5 px-4 text-center whitespace-nowrap">' +
-                                '<button type="button" onclick="togglePaymentStatus(\'' + String(trx.id).replace(/'/g, "\\'") + ' + \')" class="cursor-pointer transition transform hover:scale-105">' +
+                                '<button type="button" onclick="togglePaymentStatus(\' + trx.id + \')" class="cursor-pointer transition transform hover:scale-105">' +
                                     renderStatusBadge(trx.status) +
                                 '</button>' +
                             '</td>' +
                             '<td class="py-3.5 px-4 text-center whitespace-nowrap">' +
                                 '<div class="inline-flex items-center gap-1.5">' +
-                                    '<button type="button" onclick="openReceiptModal(\'' + String(trx.id).replace(/'/g, "\\'") + ' + \')" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold transition">🧾 Nota</button>' +
-                                    '<button type="button" onclick="togglePaymentStatus(\'' + String(trx.id).replace(/'/g, "\\'") + ' + \')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">🔄 Status</button>' +
-                                    '<button type="button" onclick="confirmDeleteTransaction(\'' + String(trx.id + '', '' + trx.noNota).replace(/'/g, "\\'") + ' + \')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold transition">🗑️</button>' +
+                                    '<button type="button" onclick="openReceiptModal(\' + trx.id + \')" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold transition">🧾 Nota</button>' +
+                                    '<button type="button" onclick="togglePaymentStatus(\' + trx.id + \')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-semibold transition">🔄 Status</button>' +
+                                    '<button type="button" onclick="confirmDeleteTransaction(\' + trx.id + \', \' + trx.noNota + \')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold transition">🗑️</button>' +
                                 '</div>' +
                             '</td>' +
                         '</tr>'
@@ -1747,24 +1747,24 @@
                 '<tr class="hover:bg-slate-50 transition ' + (prod.active === false ? 'opacity-60 bg-slate-50' : '') + '">' +
                     '<td class="py-2.5 px-4 text-center font-semibold text-slate-500">' + (idx + 1) + '</td>' +
                     '<td class="py-2.5 px-4">' +
-                        '<input type="text" value="' + escapeHtml(prod.name) + '" onchange="updateProductField('' + prod.id + '', 'name', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 focus:border-emerald-500 rounded-lg font-semibold text-slate-800 focus:outline-none">' +
+                        '<input type="text" value="' + escapeHtml(prod.name) + '" onchange="updateProductField(\' + prod.id + \', 'name', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 focus:border-emerald-500 rounded-lg font-semibold text-slate-800 focus:outline-none">' +
                     '</td>' +
                     '<td class="py-2.5 px-4">' +
-                        '<input type="text" value="' + escapeHtml(prod.category || '') + '" onchange="updateProductField('' + prod.id + '', 'category', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 focus:border-emerald-500 rounded-lg text-slate-600 focus:outline-none">' +
+                        '<input type="text" value="' + escapeHtml(prod.category || '') + '" onchange="updateProductField(\' + prod.id + \', 'category', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 focus:border-emerald-500 rounded-lg text-slate-600 focus:outline-none">' +
                     '</td>' +
                     '<td class="py-2.5 px-4">' +
                         '<div class="relative flex items-center">' +
                             '<span class="text-xs font-bold text-slate-400 mr-1.5">Rp</span>' +
-                            '<input type="number" min="0" step="100" value="' + prod.price + '" onchange="updateProductField('' + prod.id + '', 'price', Number(this.value))" class="w-full px-2.5 py-1.5 bg-emerald-50/50 focus:bg-white border border-[#E6CEB3] focus:border-emerald-500 rounded-lg font-bold text-[#5C3A1E] text-right focus:outline-none">' +
+                            '<input type="number" min="0" step="100" value="' + prod.price + '" onchange="updateProductField(\' + prod.id + \', 'price', Number(this.value))" class="w-full px-2.5 py-1.5 bg-emerald-50/50 focus:bg-white border border-[#E6CEB3] focus:border-emerald-500 rounded-lg font-bold text-[#5C3A1E] text-right focus:outline-none">' +
                         '</div>' +
                     '</td>' +
                     '<td class="py-2.5 px-4 text-center">' +
-                        '<button type="button" onclick="toggleProductActive(\'' + String(prod.id).replace(/'/g, "\\'") + ' + \')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition ' + (prod.active !== false ? 'bg-emerald-100 text-[#5C3A1E] border-[#E6CEB3]' : 'bg-slate-200 text-slate-600 border-slate-300') + '">' +
+                        '<button type="button" onclick="toggleProductActive(\' + prod.id + \')" class="px-2.5 py-1 rounded-full text-xs font-bold border transition ' + (prod.active !== false ? 'bg-emerald-100 text-[#5C3A1E] border-[#E6CEB3]' : 'bg-slate-200 text-slate-600 border-slate-300') + '">' +
                             (prod.active !== false ? '✅ Dijual' : '⏸️ Nonaktif') +
                         '</button>' +
                     '</td>' +
                     '<td class="py-2.5 px-4 text-center">' +
-                        '<button type="button" onclick="confirmDeleteProduct(\'' + String(prod.id + '', '' + escapeHtml(prod.name)).replace(/'/g, "\\'") + ' + \')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Hapus Produk">🗑️</button>' +
+                        '<button type="button" onclick="confirmDeleteProduct(\' + prod.id + \', \' + escapeHtml(prod.name) + \')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Hapus Produk">🗑️</button>' +
                     '</td>' +
                 '</tr>'
             )).join('');
@@ -1908,7 +1908,7 @@
                 const monthsCellsHtml = monthChecks.map((isPaid, mIdx) => (
                     '<td class="py-2 px-1 text-center border-r border-slate-100 ' + (isPaid ? 'bg-blue-50/70' : '') + '">' +
                         '<label class="inline-flex flex-col items-center cursor-pointer select-none" title="' + MONTHS_LIST[mIdx] + ' ' + year + ': ' + (isPaid ? 'Lunas Rp 10.000' : 'Belum Bayar') + '">' +
-                            '<input type="checkbox" ' + (isPaid ? 'checked' : '') + ' onchange="toggleSimpananWajib('' + m.id + '', '' + year + '', ' + mIdx + ')" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">' +
+                            '<input type="checkbox" ' + (isPaid ? 'checked' : '') + ' onchange="toggleSimpananWajib(\' + m.id + \', \' + year + \', ' + mIdx + ')" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">' +
                         '</label>' +
                     '</td>'
                 )).join('');
@@ -1917,20 +1917,20 @@
                     '<tr class="hover:bg-slate-50 transition">' +
                         '<td class="py-2 px-2 text-center font-semibold text-slate-500 border-r border-slate-200">' + (idx + 1) + '</td>' +
                         '<td class="py-2 px-2 border-r border-slate-200">' +
-                            '<input type="text" value="' + escapeHtml(m.nama) + '" onchange="updateMemberField('' + m.id + '', 'nama', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-semibold text-slate-800 focus:outline-none">' +
+                            '<input type="text" value="' + escapeHtml(m.nama) + '" onchange="updateMemberField(\' + m.id + \', 'nama', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-semibold text-slate-800 focus:outline-none">' +
                         '</td>' +
                         '<td class="py-2 px-2 border-r border-slate-200">' +
-                            '<input type="text" maxlength="16" value="' + escapeHtml(m.nik) + '" onchange="updateMemberField('' + m.id + '', 'nik', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-mono text-xs text-slate-700 focus:outline-none">' +
+                            '<input type="text" maxlength="16" value="' + escapeHtml(m.nik) + '" onchange="updateMemberField(\' + m.id + \', 'nik', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-mono text-xs text-slate-700 focus:outline-none">' +
                         '</td>' +
                         '<td class="py-2 px-1.5 border-r border-slate-200">' +
-                            '<input type="text" value="' + escapeHtml(m.rt) + '" onchange="updateMemberField('' + m.id + '', 'rt', this.value)" class="w-full px-1.5 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded text-center font-semibold text-slate-700 focus:outline-none">' +
+                            '<input type="text" value="' + escapeHtml(m.rt) + '" onchange="updateMemberField(\' + m.id + \', 'rt', this.value)" class="w-full px-1.5 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded text-center font-semibold text-slate-700 focus:outline-none">' +
                         '</td>' +
                         '<td class="py-2 px-2 border-r border-slate-300">' +
-                            '<input type="text" value="' + escapeHtml(m.hp) + '" onchange="updateMemberField('' + m.id + '', 'hp', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-mono text-xs text-slate-700 focus:outline-none">' +
+                            '<input type="text" value="' + escapeHtml(m.hp) + '" onchange="updateMemberField(\' + m.id + \', 'hp', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 focus:border-emerald-500 rounded font-mono text-xs text-slate-700 focus:outline-none">' +
                         '</td>' +
                         '<td class="py-2 px-2 text-center border-r border-slate-300 ' + (m.simpananPokok ? 'bg-[#F7EBDC]' : 'bg-amber-50/30') + '">' +
                             '<label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded-lg border ' + (m.simpananPokok ? 'bg-[#EAD4B8] border-[#C69C6D] text-[#4A2E14]' : 'bg-white border-slate-300 text-slate-500') + '">' +
-                                '<input type="checkbox" ' + (m.simpananPokok ? 'checked' : '') + ' onchange="toggleSimpananPokok(\'' + String(m.id).replace(/'/g, "\\'") + ' + \')" class="w-4 h-4 rounded text-[#8B5A2B] focus:ring-[#A47148] cursor-pointer">' +
+                                '<input type="checkbox" ' + (m.simpananPokok ? 'checked' : '') + ' onchange="toggleSimpananPokok(\' + m.id + \')" class="w-4 h-4 rounded text-[#8B5A2B] focus:ring-[#A47148] cursor-pointer">' +
                                 '<span class="text-[11px] font-bold">' + (m.simpananPokok ? 'Lunas 100rb' : 'Belum') + '</span>' +
                             '</label>' +
                         '</td>' +
@@ -1939,7 +1939,7 @@
                             formatRupiah(memberGrandTotal) +
                         '</td>' +
                         '<td class="py-2 px-2 text-center">' +
-                            '<button type="button" onclick="confirmDeleteMember(\'' + String(m.id + '', '' + escapeHtml(m.nama)).replace(/'/g, "\\'") + ' + \')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Hapus Anggota">🗑️</button>' +
+                            '<button type="button" onclick="confirmDeleteMember(\' + m.id + \', \' + escapeHtml(m.nama) + \')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Hapus Anggota">🗑️</button>' +
                         '</td>' +
                     '</tr>'
                 );
