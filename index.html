@@ -923,27 +923,27 @@
         };
     }
 
-    const titleBlock = headerTarget.querySelector('div.flex.items-center');
+   const titleBlock = headerTarget.querySelector('div.flex.items-center');
     if (titleBlock && !badge.parentElement) {
         titleBlock.appendChild(badge);
     } else if (!badge.parentElement) {
         headerTarget.appendChild(badge);
     }
+
+    if (!hasCloudEndpoint()) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 cursor-pointer';
+        badge.innerHTML = '<span>▲ Cloud Belum Diatur (Isi CLOUD_SYNC_URL)</span>';
+    } else if (syncInFlight) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 cursor-pointer';
+        badge.innerHTML = '<span>↻ Menyinkronkan ke Pusat...</span>';
+    } else if (isCloudSynced) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 cursor-pointer';
+        badge.innerHTML = '<span>☁ Tersimpan Terpusat (Sama di HP &amp; PC)</span>';
+    } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 cursor-pointer';
+        badge.innerHTML = '<span>! Gagal Sinkron Pusat (Klik Coba Lagi)</span>';
+    }
 }
-            if (!hasCloudEndpoint()) {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-amber-100 text-amber-900 border-amber-300 mt-1 cursor-pointer';
-                badge.innerHTML = '<span>⚠️ Cloud Belum Diatur (Isi CLOUD_SYNC_URL)</span>';
-            } else if (syncInFlight) {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-sky-100 text-sky-900 border-sky-300 mt-1 cursor-pointer';
-                badge.innerHTML = '<span>🔄 Menyinkronkan ke Pusat...</span>';
-            } else if (isCloudSynced) {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-emerald-100 text-emerald-900 border-emerald-300 mt-1 cursor-pointer';
-                badge.innerHTML = '<span>☁️ Tersimpan Terpusat (Sama di HP &amp; PC)</span>';
-            } else {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-rose-100 text-rose-900 border-rose-300 mt-1 cursor-pointer';
-                badge.innerHTML = '<span>❗ Gagal Sinkron Pusat (Klik Coba Lagi)</span>';
-            }
-        }
 
         window.addEventListener('DOMContentLoaded', async () => {
             checkLoginState();
