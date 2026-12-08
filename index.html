@@ -816,7 +816,7 @@
         // seluruh perubahan/penambahan data tersimpan terpusat dan sama persis
         // di HP maupun PC manapun (tanpa penyimpanan lokal browser).
         // =========================================================================
-        const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyDdt7xbQ_3cCig0Xnqe1Dyry93mK7wxgPPKTWICOlEvolYr1pmqb8lvrvCsCjrjbYM/exec'; // Contoh: 'https://script.google.com/macros/s/AKfycbx.../exec'
+        const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzrccSH-IQDJHY0iYRnmzShO7m_ogCzjTTRai_8aUAisBd72AlZwniTsDbDWmuHWfE/exec'; // Contoh: 'https://script.google.com/macros/s/AKfycbx.../exec'
         const CLOUD_SYNC_TOKEN = ''; // Opsional jika pakai token keamanan di Apps Script
 
         let transactions = [];
@@ -950,39 +950,36 @@
         });
 
         async function loadAllData() {
-            transactions = [];
-            products = [];
-            members = [];
+    if (!hasCloudEndpoint()) {
+        isCloudSynced = false;
+        renderCloudStatusBadge();
+        return;
+    }
 
-            if (!hasCloudEndpoint()) {
-                isCloudSynced = false;
-                renderCloudStatusBadge();
-                return;
-            }
+    syncInFlight = true;
+    renderCloudStatusBadge();
+    try {
+        const sep = CLOUD_SYNC_URL.includes('?') ? '&' : '?';
+        const tokenParam = CLOUD_SYNC_TOKEN ? '&token=' + encodeURIComponent(CLOUD_SYNC_TOKEN) : '';
+        const url = CLOUD_SYNC_URL + sep + 'action=getAll' + tokenParam + '&_ts=' + Date.now();
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const payload = await res.json();
+        if (payload && payload.ok === false) throw new Error(payload.message || 'Gagal memuat data');
 
-            syncInFlight = true;
-            renderCloudStatusBadge();
-            try {
-                const sep = CLOUD_SYNC_URL.includes('?') ? '&' : '?';
-                const tokenParam = CLOUD_SYNC_TOKEN ? '&token=' + encodeURIComponent(CLOUD_SYNC_TOKEN) : '';
-                const url = CLOUD_SYNC_URL + sep + 'action=getAll' + tokenParam + '&_ts=' + Date.now();
-                const res = await fetch(url, { method: 'GET', cache: 'no-store' });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const payload = await res.json();
-                const data = payload.data || payload;
-
-                transactions = Array.isArray(data.transactions) ? data.transactions : [];
-                products = Array.isArray(data.products) ? data.products : [];
-                members = Array.isArray(data.members) ? data.members : [];
-                isCloudSynced = true;
-            } catch (err) {
-                console.error('Error loading cloud data:', err);
-                isCloudSynced = false;
-            } finally {
-                syncInFlight = false;
-                renderCloudStatusBadge();
-            }
-        }
+        const data = payload.data || payload;
+        transactions = Array.isArray(data.transactions) ? data.transactions : [];
+        products = Array.isArray(data.products) ? data.products : [];
+        members = Array.isArray(data.members) ? data.members : [];
+        isCloudSynced = true;
+    } catch (err) {
+        console.error('Error loading cloud data:', err);
+        isCloudSynced = false;
+    } finally {
+        syncInFlight = false;
+        renderCloudStatusBadge();
+    }
+}
 
         async function pushAllDataToCloud() {
             if (!hasCloudEndpoint()) {
