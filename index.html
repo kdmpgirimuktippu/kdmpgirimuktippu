@@ -895,32 +895,41 @@
             return typeof CLOUD_SYNC_URL === 'string' && CLOUD_SYNC_URL.trim().startsWith('https://');
         }
 
-        function renderCloudStatusBadge() {
-            const headerDiv = document.querySelector('header .flex.flex-col.lg\:flex-row');
-            if (!headerDiv) return;
-            let badge = document.getElementById('cloudSyncStatusBadge');
-            if (!badge) {
-                badge = document.createElement('div');
-                badge.id = 'cloudSyncStatusBadge';
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer select-none';
-                badge.title = 'Klik untuk menyinkronkan data dari server pusat sekarang';
-                badge.onclick = () => {
-                    if (!hasCloudEndpoint()) {
-                        showToast('CLOUD_SYNC_URL belum diisi. Isi URL Google Apps Script di kode HTML agar tersimpan terpusat di cloud.', 'warning');
-                        return;
-                    }
-                    loadAllData().then(() => {
-                        regenerateNotaNumber();
-                        refreshTransactionDropdowns();
-                        syncAnggotaDatalist();
-                        refreshAllViews();
-                        showToast('Data terbaru berhasil dimuat dari server pusat.', 'success');
-                    });
-                };
-                const titleBlock = headerDiv.querySelector('div.flex.items-center.gap-3 > div:last-child');
-                if (titleBlock) titleBlock.appendChild(badge);
-            }
+       function renderCloudStatusBadge() {
+    const headerTarget =
+        document.getElementById('cloudStatusContainer') ||
+        document.querySelector('header .flex.flex-col.lg\\:flex-row') ||
+        document.querySelector('header');
+    if (!headerTarget) return;
 
+    let badge = document.getElementById('cloudSyncStatusBadge');
+    if (!badge) {
+        badge = document.createElement('div');
+        badge.id = 'cloudSyncStatusBadge';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 cursor-pointer';
+        badge.title = 'Klik untuk menyinkronkan data dari server pusat';
+        badge.onclick = () => {
+            if (!hasCloudEndpoint()) {
+                showToast('CLOUD_SYNC_URL belum diisi. Isi URL Google Apps Script.', 'error');
+                return;
+            }
+            loadAllData().then(() => {
+                regenerateNotaNumber();
+                refreshTransactionDropdowns();
+                syncAnggotaDatalist();
+                refreshAllViews();
+                showToast('Data terbaru berhasil dimuat dari server pusat', 'success');
+            });
+        };
+    }
+
+    const titleBlock = headerTarget.querySelector('div.flex.items-center');
+    if (titleBlock && !badge.parentElement) {
+        titleBlock.appendChild(badge);
+    } else if (!badge.parentElement) {
+        headerTarget.appendChild(badge);
+    }
+}
             if (!hasCloudEndpoint()) {
                 badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border bg-amber-100 text-amber-900 border-amber-300 mt-1 cursor-pointer';
                 badge.innerHTML = '<span>⚠️ Cloud Belum Diatur (Isi CLOUD_SYNC_URL)</span>';
